@@ -80,6 +80,19 @@ Please read this before using the app. It asks a parent or carer to agree to it 
 
 ## Backup and restore
 
+**Please back up about once a week.** Progress is stored only on the device, so there are times when it can be lost.
+
+| What happens | What it means for the progress |
+| --- | --- |
+| The app is updated | Nothing is lost. Levels, stats, answer sheets, marks, settings and the PIN carry on as they were. We test every update with progress saved in the earlier versions before we release it. |
+| The iPad has no internet, or is switched off | Nothing is lost. |
+| The app is deleted from the Home Screen | The progress is lost, unless you have a backup. |
+| Safari's history and website data are cleared | The progress may be lost. Make a backup first. |
+| The device is lost, broken or reset | The progress is lost, unless you have a backup. |
+| The app is used in a Safari tab and not installed | Safari may remove the progress after about 7 days without a visit. Please add the app to the Home Screen and always open it from its icon. |
+
+For parents shows the date of the last backup, and the first screen shows a reminder when a week of practice has not been backed up.
+
 1. Open **For parents** and press **Email or save a backup**.
 2. On an iPad, choose **Mail** to send it to yourself, or **Save to Files**.
 3. To restore, first save the file from the email to **Files**. Then press **Restore a backup** and choose the file.

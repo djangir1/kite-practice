@@ -953,7 +953,7 @@ Which scientist is linked with a falling apple and gravity?|Isaac Newton|Albert 
     s.make = lv => s.at(lv, Math.floor(Math.random() * s.size));
   });
   /* what the voice says for a question: the question, then each answer that is made of words */
-  window.spoken = q => { const t = plain(q.q), o = q.type === 'mc' ? q.opts.map(plain) : q.type === 'sort' ? q.bins.map(plain) : []; return [t, ...(o.every(x => /[A-Za-zऀ-ॿ]{2}/.test(x)) ? o : [])]; };
+  window.spoken = q => { const t = plain(q.q), o = q.mute ? [] : q.type === 'mc' ? q.opts.map(plain) : q.type === 'sort' ? q.bins.map(plain) : []; return [t, ...(o.every(x => /[A-Za-zऀ-ॿ]{2}/.test(x)) ? o : [])]; };
 }
 </script>
 <script>
@@ -1494,9 +1494,12 @@ window.VOICE={"15i2q6u":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAA
     s.sheets = [{ id: 1, b: 'e1', d: day(ago(1)), a: [{ t: 'It was yellow and it had a red tail.' }, { t: 'The wind turned and it got stuck.' }, { t: 'He got a pole.' }, { t: 'Because she wanted to say thank you to him.' }], m: [], note: '', done: false }];
     return s;
   }
-  let st, canSave = true;
-  try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { canSave = false; }
-  if (!st || st.v !== 1) st = window.DEMO ? sample() : fresh();
+  /* RULE FOR EVERY UPDATE: the saved record stays at KEY with v: 1. Only add fields, never rename, remove or change one. Topic ids, chapter ids and the order of written questions never change. upg.t.js checks this against every version given out. */
+  let st, canSave = true, raw = null; const full = x => ({ ...fresh(), ...x });
+  try { raw = localStorage.getItem(KEY); } catch (e) { canSave = false; }
+  try { st = JSON.parse(raw); } catch (e) { }
+  if (st && st.v === 1 && st.sk) st = full(st);
+  else { st = window.DEMO ? sample() : fresh(); if (raw) { st.lost = day(); try { localStorage.setItem(KEY + '-old', raw); } catch (e) { } } } /* never write over a record that cannot be read */
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); return canSave = true; } catch (e) { return canSave = false; } };
   const sheets = () => st.sheets || (st.sheets = []), drafts = () => st.draft || (st.draft = {}), toCheck = () => sheets().filter(x => !x.done), book = id => window.BOOKS.find(b => b.id === id) || window.CHAPTERS.find(b => b.id === id);
 
@@ -1582,7 +1585,7 @@ window.VOICE={"15i2q6u":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAA
   function home() {
     stopTimer(); bits = []; if (!subs.includes(st.tab)) st.tab = 'Maths';
     open = false; talk && talk.cancel(); const t = st.days[day()] || [0, 0], ks = S.filter(s => s.s === st.tab), learn = st.mode !== 'practice';
-    app.className = 'home'; app.innerHTML = (window.INSTALL ? '<div class="note" id="off" hidden></div>' : '') + (st.sample ? `<div class="note"><span>This demo is showing made-up progress.</span><button id="fresh">Start fresh</button></div>` : '') +
+    app.className = 'home'; app.innerHTML = (window.INSTALL ? '<div class="note" id="off" hidden></div>' : '') + (st.sample ? `<div class="note"><span>This demo is showing made-up progress.</span><button id="fresh">Start fresh</button></div>` : '') + (due() ? '<div class="note"><span>For a grown-up: it is time to back up the progress.</span><button id="bdue">Open For parents</button></div>' : '') +
       `<header><div><h1>${st.name ? esc(st.name) + '’s kites' : 'Kite practice'}</h1><p>${t[0] ? `${t[1]} right out of ${t[0]} today` : learn ? 'Read a chapter, then try its questions.' : 'Tap a kite. Right answers make it climb.'}</p></div><div class="r"><button class="big" id="mix">Play a mix</button><button class="pill" id="snd" aria-pressed="${st.sound}">Sound ${st.sound ? 'on' : 'off'}</button><button class="pill" id="par">For parents</button></div></header>
       <nav class="tabs" aria-label="Subjects">${subs.map(s => `<button data-t="${s}" aria-pressed="${s === st.tab}">${label(s)}</button>`).join('')}</nav>
       <div class="mode" role="group" aria-label="Learn or practise"><button data-md="learn" aria-pressed="${learn}">Learn <small>read a chapter</small></button><button data-md="practice" aria-pressed="${!learn}">Practice <small>go straight to questions</small></button></div>
@@ -1590,7 +1593,7 @@ window.VOICE={"15i2q6u":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAA
     app.querySelectorAll('[data-md]').forEach(b => b.onclick = () => { st.mode = b.dataset.md; save(); tune.tap(); home(); }); app.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => openChapter(b.dataset.ch));
     app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { st.tab = b.dataset.t; save(); tune.tap(); home(); });
     app.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => openBook(b.dataset.bk)); app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => start(b.dataset.k));
-    mix.onclick = () => start(null); par.onclick = parents; snd.onclick = () => { st.sound = !st.sound; save(); home(); if (st.sound) { wake(); tune.good(); } };
+    mix.onclick = () => start(null); par.onclick = parents; if (due()) document.getElementById('bdue').onclick = parents; snd.onclick = () => { st.sound = !st.sound; save(); home(); if (st.sound) { wake(); tune.good(); } };
     window.INSTALL && window.INSTALL.show(); if (st.sample) document.getElementById('fresh').onclick = () => { const k = st.tab; st = fresh(); st.tab = k; save(); home(); };
   }
 
@@ -1798,16 +1801,19 @@ window.VOICE={"15i2q6u":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAA
     scrollTo(0, 0); bk.onclick = home; pf.onsubmit = e => { e.preventDefault(); if (held()) return; if (vkey('pin' + pin.value) === st.pin) { open = true; st.tries = 0; save(); parents(); } else { pin.value = ''; wrong('That is not the PIN. Try again.'); } };
     wf.onsubmit = e => { e.preventDefault(); if (held()) return; if (vkey(wd.value.toLowerCase().trim().replace(/[\s,]+/g, ' ')) === st.pinw) { delete st.pin; delete st.pinw; st.tries = 0; save(); open = true; parents(); } else wrong('Those are not the three words.'); };
   }
-  const pinHtml = () => `<div class="sec"><div class="in two"><div><h2>Parent PIN</h2>${st.pin ? '<p>A PIN is needed to open this page.</p><button class="pill b" id="poff">Remove the PIN</button>' : '<p>Set 4 digits, so that only you can open this page.</p><form id="pset" class="setg"><label>New PIN<br><input id="pnew" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></label><button class="pill b">Set the PIN</button></form>'}<p id="pout" aria-live="polite"></p></div><div><h2>Backup</h2><p>Progress is stored only on this device. Make a backup now and then, in case the device is lost or the app is removed. On an iPad, choose Mail to email it to yourself, or Files to save it.</p><p>The backup holds your child’s name, birth month and answers, and it is not locked. Send it only to yourself or someone you trust.</p>${window.INSTALL ? '<div class="setg"><button class="pill b" id="bsv">Email or save a backup</button><label class="pill">Restore a backup<input id="bld" type="file" accept=".json,.txt,application/json,text/plain" hidden></label></div>' : '<p>This works in the installed app.</p>'}<p id="bout" aria-live="polite"></p></div></div></div>`;
+  const pinHtml = () => `<div class="sec"><div class="in two"><div><h2>Parent PIN</h2>${st.pin ? '<p>A PIN is needed to open this page.</p><button class="pill b" id="poff">Remove the PIN</button>' : '<p>Set 4 digits, so that only you can open this page.</p><form id="pset" class="setg"><label>New PIN<br><input id="pnew" type="password" inputmode="numeric" autocomplete="off" maxlength="4"></label><button class="pill b">Set the PIN</button></form>'}<p id="pout" aria-live="polite"></p></div><div><h2>Backup</h2>${st.lost ? '<p><b>The saved progress could not be read, so the app started again. If you have a backup, please restore it here.</b></p>' : ''}<p>Progress is stored only on this device. It is lost if the app is deleted or the device is lost or reset, and clearing Safari’s data may remove it too. Please make a backup about once a week, and before you clear Safari’s data. Updates to the app keep all progress.</p><p id="blast">${st.saved ? `Last backup: ${st.saved.split('-').reverse().join('/')}.` : 'No backup has been made on this device yet.'}</p><p>On an iPad, choose Mail to email it to yourself, or Files to save it.</p><p>The backup holds your child’s name, birth month and answers, and it is not locked. Send it only to yourself or someone you trust.</p>${window.INSTALL ? '<div class="setg"><button class="pill b" id="bsv">Email or save a backup</button><label class="pill">Restore a backup<input id="bld" type="file" accept=".json,.txt,application/json,text/plain" hidden></label></div>' : '<p>This works in the installed app.</p>'}<p id="bout" aria-live="polite"></p></div></div></div>`;
+  /* a backup is due when there are 7 days of practice or more since the last one */
+  const saved = () => { st.saved = day(); save(); const e = document.getElementById('blast'); if (e) e.textContent = 'Last backup: today.'; };
+  const due = () => window.INSTALL && !st.sample && Object.keys(st.days).some(d => d <= day(ago(7)) && d >= (st.saved || '')) && (!st.saved || st.saved <= day(ago(7)));
   function wirePin() {
     if (st.pin) poff.onclick = () => { delete st.pin; delete st.pinw; save(); parents(); };
     else pset.onsubmit = e => { e.preventDefault(); if (!/^\d{4}$/.test(pnew.value)) { pout.textContent = 'Please type 4 digits.'; return; } const w = setPin(pnew.value); pset.remove(); pout.innerHTML = `The PIN is set. Write down these three words. They open this page if you forget the PIN:<br><b style="font-size:26px">${w}</b>`; };
     if (!window.INSTALL) return;
     bsv.onclick = async () => { /* the PIN is left out; the share sheet lets a parent pick Mail, Files or AirDrop */
       const { pin, pinw, tries, wait, ...keep } = st, t = JSON.stringify(keep), n = `kite-practice-backup-${day()}`, made = [new File([t], n + '.json', { type: 'application/json' }), new File([t], n + '.txt', { type: 'text/plain' })], f = made.find(f => navigator.canShare && navigator.canShare({ files: [f] }));
-      try { if (f) { await navigator.share({ files: [f] }); bout.textContent = 'Done. Please check that the backup arrived where you sent it.'; } else { const a = document.createElement('a'); a.href = URL.createObjectURL(made[0]); a.download = made[0].name; a.click(); bout.textContent = 'The backup file is saved in Downloads. You can attach it to an email.'; } } catch (e) { if (e.name !== 'AbortError') bout.textContent = 'The backup could not be made.'; }
+      try { if (f) { await navigator.share({ files: [f] }); saved(); bout.textContent = 'Done. Please check that the backup arrived where you sent it.'; } else { const a = document.createElement('a'); a.href = URL.createObjectURL(made[0]); a.download = made[0].name; a.click(); saved(); bout.textContent = 'The backup file is saved in Downloads. You can attach it to an email.'; } } catch (e) { if (e.name !== 'AbortError') bout.textContent = 'The backup could not be made.'; }
     };
-    bld.onchange = async () => { try { const x = JSON.parse(await bld.files[0].text()); if (x.v !== 1 || !x.sk || !x.days) throw 0; bout.innerHTML = 'This will replace what is on this device now. <button class="pill b" id="byes">Yes, restore it</button>'; byes.onclick = () => { x.agreed = st.agreed; delete x.pin; delete x.pinw; if (st.pin) { x.pin = st.pin; x.pinw = st.pinw; } st = x; save(); parents(); bout.textContent = 'The backup is restored.'; }; } catch (e) { bout.textContent = 'That file is not a backup from this app.'; } };
+    bld.onchange = async () => { try { const x = JSON.parse(await bld.files[0].text()); if (x.v !== 1 || !x.sk || !x.days) throw 0; delete x.lost; bout.innerHTML = 'This will replace what is on this device now. <button class="pill b" id="byes">Yes, restore it</button>'; byes.onclick = () => { x.agreed = st.agreed; delete x.pin; delete x.pinw; if (st.pin) { x.pin = st.pin; x.pinw = st.pinw; } st = full(x); save(); parents(); bout.textContent = 'The backup is restored.'; }; } catch (e) { bout.textContent = 'That file is not a backup from this app.'; } };
   }
   function parents() {
     if (st.pin && !open) return askPin();
@@ -1843,7 +1849,7 @@ window.VOICE={"15i2q6u":"SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAA
     };
     cp.onclick = async () => { try { await navigator.clipboard.writeText(report()); cps.textContent = 'Copied. Paste it into a note or a message.'; } catch (e) { const t = document.createElement('textarea'); t.value = report(); t.readOnly = true; t.style.cssText = 'width:100%;height:220px;font:15px/1.4 inherit'; cp.parentNode.after(t); t.select(); cps.textContent = 'Select and copy the text below.'; } };
     vids.onclick = () => { st.novid = !st.novid; save(); vids.textContent = 'Show YouTube links: ' + (st.novid ? 'no' : 'yes'); vids.setAttribute('aria-pressed', !st.novid); };
-    let sure = 0; wipe.onclick = () => { if (!sure++) { wipe.textContent = 'Tap again to erase everything'; return; } const { name, agreed, novid, pin, pinw, born } = st; st = Object.assign(fresh(), { name, agreed, novid }, born ? { born } : {}, pin ? { pin, pinw } : {}); save(); parents(); };
+    let sure = 0; wipe.onclick = () => { if (!sure++) { wipe.textContent = 'Tap again to erase everything'; return; } const { name, agreed, novid, pin, pinw, born } = st; st = Object.assign(fresh(), { name, agreed, novid }, born ? { born } : {}, pin ? { pin, pinw } : {}); try { localStorage.removeItem(KEY + '-old'); } catch (e) { } save(); parents(); };
   }
   /* the installed app asks a parent once, before first use */
   function welcome() {
