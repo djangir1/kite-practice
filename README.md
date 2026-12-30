@@ -9,8 +9,8 @@ A free practice app for primary school children, for any family to use. Every to
 **For children**
 
 - **Eight subjects:** Maths, English, Hindi, Science (with the solar system), Social Studies, Computers, Arts and Sports, and General Knowledge.
-- **Learn:** 35 short, book-like chapters with pictures, and 7 stories. Each has questions to answer in writing, by typing or by hand.
-- **Practice:** 35 topics, straight to questions, with ten levels in each. The level goes up or down with the child's answers.
+- **Learn:** 57 short, book-like chapters with pictures, and 7 stories. Each has questions to answer in writing, by typing or by hand.
+- **Practice:** 57 topics, straight to questions, with ten levels in each. There are about 10,000 different questions. They come up again in a new order, so a child can keep practising for as long as they like. The level goes up or down with the child's answers.
 - **Read it to me:** a recorded voice for every question and chapter, at four speeds (0.75, 1, 1.25 and 1.5).
 - **Timer:** about 15 seconds a question, never more than 30. It waits while the question is being read, and a parent can turn it off.
 - **Scratch pad** beside sums, with a pencil and an eraser.
@@ -27,7 +27,19 @@ A free practice app for primary school children, for any family to use. Every to
 - **Report:** copy it, or email it from your own mail app.
 - **Backup:** email the backup file to yourself, or save it, and restore it later on the same or another device.
 
-The topics follow what Indian primary schools commonly teach (NCERT and ICSE), up to about age 11. All texts and questions are written for this app. It is not made, approved or endorsed by NCERT or CISCE.
+**India and Scotland, in one app.** The topics cover what primary schools commonly teach in India (NCERT and ICSE, up to about age 11) and in Scotland (Curriculum for Excellence, First and Second Level). Children get both, plus extra topics such as general knowledge and stories.
+
+| From India | From Scotland | In both |
+| --- | --- | --- |
+| Hindi, rupees, Indian states, festivals and history | Pounds and pence, Scots words, Scotland's land and history | Maths, English, science, the solar system, computers, arts, sports |
+
+These parts of the Scottish curriculum are **not** covered:
+
+- a second modern language other than Hindi, such as French, Spanish or Gaelic
+- growing up and relationships, and alcohol and drugs, which we leave to parents and school
+- things that need real practice, such as PE, cooking, art, singing, group talk and longer writing
+
+All texts and questions are written for this app. It is not made, approved or endorsed by NCERT, CISCE, Education Scotland or the Scottish Government. Scotland is reviewing its curriculum, and a new one is planned for August 2028.
 
 ## Is it a good choice for your child?
 
@@ -42,7 +54,7 @@ The topics follow what Indian primary schools commonly teach (NCERT and ICSE), u
 **Limits to know about**
 
 - It is extra practice. It does not replace school, books, or a parent or teacher.
-- It follows topics common in Indian schools, not Scotland's Curriculum for Excellence or England's national curriculum, though many topics overlap. Its levels are not school grades.
+- It covers most, not all, of what Scottish and Indian primary schools teach, and it does not follow England's national curriculum. Its levels are not school grades.
 - Most questions have a timer. If that worries your child, choose "No timer" under For parents.
 - A parent needs to read the written answers, because the app does not mark them.
 - It has not been formally tested with children who have additional support needs, or with screen readers.
@@ -74,7 +86,7 @@ Please read this before using the app. It asks a parent or carer to agree to it 
 
 1. Open the address above in **Safari**, with internet.
 2. Tap **Share**, then **Add to Home Screen**.
-3. Open the new icon and keep it open until it says **"Ready. The app now works without internet."** It saves about 126 MB.
+3. Open the new icon and keep it open until it says **"Ready. The app now works without internet."** It saves about 225 MB, so use Wi-Fi.
 4. Read the notice for parents, agree to it, and choose a 4-digit parent PIN.
 5. Write down the three words it shows. They open the parents' page if the PIN is forgotten.
 
