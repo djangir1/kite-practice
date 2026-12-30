@@ -101,6 +101,18 @@ Restoring replaces the progress on that device. The backup holds the child's nam
 
 Each device keeps its own progress. Nobody else who uses this address can see it.
 
+## Updating the app
+
+The app never updates by itself. A parent decides when.
+
+1. Connect to the internet and open **For parents**.
+2. Press **Email or save a backup**, to be safe.
+3. Under **Update the app**, press **Check for an update**. The app says if there is a newer version and what is new in it.
+4. Press **Update now** and keep the app open until it says the update is ready.
+5. Press **Open the new version**.
+
+All progress is kept. If the download fails, the version on the device stays as it was and still works.
+
 ## Privacy
 
 | Question | Answer |
@@ -115,7 +127,7 @@ Each device keeps its own progress. Nobody else who uses this address can see it
 
 There are three times when the internet is used:
 
-1. **Setup and updates.** The app and its voices are downloaded from GitHub Pages. When there is internet, the app checks the same address for a newer version. As with any website, GitHub sees the visitor's IP address and [logs it for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+1. **Setup and updates.** The app and its voices are downloaded from GitHub Pages. The app looks for a newer version only when a parent presses **Check for an update**. If the first download of the voices was not finished, the app finishes it the next time it is opened with internet. The browser itself may now and then re-read one small technical file, `sw.js`, which does not download or change anything in the app. As with any website, GitHub sees the visitor's IP address and [logs it for security](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
 2. **"Watch on YouTube".** A few topics link to a video. The link opens YouTube, which has its own privacy rules. Nothing loads from YouTube until the link is tapped.
 3. **Sharing by a parent.** "Email or save a backup" makes a file with the child's progress, and the name and birth month if they were given. It goes only where the parent sends it. The file is not encrypted, so please keep it private. "Email the report" opens the device's own mail app with the report filled in. The parent chooses who receives it and presses Send. The app does not send it, and we do not get a copy.
 
