@@ -9,8 +9,9 @@ A free practice app for primary school children, for any family to use. Every to
 **For children**
 
 - **Eight subjects:** Maths, English, Hindi, Science (with the solar system), Social Studies, Computers, Arts and Sports, and General Knowledge.
-- **Learn:** 57 short, book-like chapters with pictures, and 7 stories. Each has questions to answer in writing, by typing or by hand.
-- **Practice:** 57 topics, straight to questions, with ten levels in each. There are about 10,000 different questions. They come up again in a new order, so a child can keep practising for as long as they like. The level goes up or down with the child's answers.
+- **Learn:** 73 short, book-like chapters with pictures, and 19 stories, poems and other pieces to read in English and Hindi. Each has questions to answer in writing, by typing or by hand.
+- **Practice:** 71 topics, straight to questions, with ten levels in each. There are about 12,500 different questions. The level goes up or down with the child's answers.
+- **No needless repeats:** a question answered right does not come back while the topic still has others to answer. A question answered wrong comes back for another try. When every question in a topic has been answered right, the app says so, and then goes over older ones again. Sorting games may come a few times, because their cards change.
 - **Read it to me:** a recorded voice for every question and chapter, at four speeds (0.75, 1, 1.25 and 1.5).
 - **Timer:** about 15 seconds a question, never more than 30. It waits while the question is being read, and a parent can turn it off.
 - **Scratch pad** beside sums, with a pencil and an eraser.
@@ -31,7 +32,7 @@ A free practice app for primary school children, for any family to use. Every to
 
 | From India | From Scotland | In both |
 | --- | --- | --- |
-| Hindi, rupees, Indian states, festivals and history | Pounds and pence, Scots words, Scotland's land and history | Maths, English, science, the solar system, computers, arts, sports |
+| Hindi (reading, grammar, vocabulary, letters and stories), rupees, Indian states, festivals and history | Pounds and pence, Scots words, Scotland's land and history | Maths, English, science, the solar system, computers, arts, sports |
 
 These parts of the Scottish curriculum are **not** covered:
 
@@ -86,7 +87,7 @@ Please read this before using the app. It asks a parent or carer to agree to it 
 
 1. Open the address above in **Safari**, with internet.
 2. Tap **Share**, then **Add to Home Screen**.
-3. Open the new icon and keep it open until it says **"Ready. The app now works without internet."** It saves about 225 MB, so use Wi-Fi.
+3. Open the new icon and keep it open until it says **"Ready. The app now works without internet."** It saves about 290 MB, so use Wi-Fi.
 4. Read the notice for parents, agree to it, and choose a 4-digit parent PIN.
 5. Write down the three words it shows. They open the parents' page if the PIN is forgotten.
 
