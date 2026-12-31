@@ -9,8 +9,8 @@ A free practice app for primary school children, for any family to use. Every to
 **For children**
 
 - **Eight subjects:** Maths, English, Hindi, Science (with the solar system), Social Studies, Computers, Arts and Sports, and General Knowledge.
-- **Learn:** 73 short, book-like chapters with pictures, and 19 stories, poems and other pieces to read in English and Hindi. Each has questions to answer in writing, by typing or by hand.
-- **Practice:** 71 topics, straight to questions, with ten levels in each. There are about 12,500 different questions. The level goes up or down with the child's answers.
+- **Learn:** 87 short, book-like chapters with pictures, and 19 stories, poems and other pieces to read in English and Hindi. Each has questions to answer in writing, by typing or by hand.
+- **Practice:** 85 topics, straight to questions, with ten levels in each. There are about 13,700 different questions. The level goes up or down with the child's answers.
 - **No needless repeats:** a question answered right does not come back while the topic still has others to answer. A question answered wrong comes back for another try. When every question in a topic has been answered right, the app says so, and then goes over older ones again. Sorting games may come a few times, because their cards change.
 - **Read it to me:** a recorded voice for every question and chapter, at four speeds (0.75, 1, 1.25 and 1.5).
 - **Timer:** about 15 seconds a question, never more than 30. It waits while the question is being read, and a parent can turn it off.
@@ -23,7 +23,8 @@ A free practice app for primary school children, for any family to use. Every to
 - **Where help was needed:** topics and questions where the child asked for help, at the top of the page.
 - **Plan these lessons next:** weak topics, recent mistakes, and an idea to try at home for each.
 - **Answer sheets:** read and mark the child's written answers, and leave a note.
-- **This week and every topic:** questions answered, how many were right, and whether each topic is going up or down.
+- **Today and the last 7 days:** how many questions came up, how many were answered, how many were right first time, how often the time ran out or help was needed, and how many were answered in under 2 seconds, which can mean guessing. Each new question counts once. "Try this one again" is not counted.
+- **This week and every topic:** questions for each day, and whether each topic is going up or down.
 - **Settings:** name, birth month and year, timer, YouTube links, and erase all progress.
 - **Report:** copy it, or email it from your own mail app.
 - **Backup:** email the backup file to yourself, or save it, and restore it later on the same or another device.
@@ -87,7 +88,7 @@ Please read this before using the app. It asks a parent or carer to agree to it 
 
 1. Open the address above in **Safari**, with internet.
 2. Tap **Share**, then **Add to Home Screen**.
-3. Open the new icon and keep it open until it says **"Ready. The app now works without internet."** It saves about 290 MB, so use Wi-Fi.
+3. Open the new icon and keep it open until it says **"Ready. The app now works without internet."** It saves about 350 MB, so use Wi-Fi.
 4. Read the notice for parents, agree to it, and choose a 4-digit parent PIN.
 5. Write down the three words it shows. They open the parents' page if the PIN is forgotten.
 
