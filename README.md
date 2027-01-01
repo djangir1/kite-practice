@@ -9,6 +9,7 @@ A free practice app for primary school children, for any family to use. Every to
 **For children**
 
 - **Eight subjects:** Maths, English, Hindi, Science (with the solar system), Social Studies, Computers, Arts and Sports, and General Knowledge.
+- **A simple front page:** the subjects in three groups, and above them the topics a parent has chosen. Inside a subject, the topics and chapters are in small groups too.
 - **Learn:** 87 short, book-like chapters with pictures, and 19 stories, poems and other pieces to read in English and Hindi. Each has questions to answer in writing, by typing or by hand.
 - **Green when completed:** a chapter turns green and says Completed when it is read to the end and the quick check on every page has been answered right. A wrong try can be tried again. A chapter or story also turns green when a parent has marked every written answer right. It can be opened and done again as often as the child likes, and it stays green.
 - **Practice:** 85 topics, straight to questions, with ten levels in each. There are about 13,700 different questions. The level goes up or down with the child's answers.
@@ -22,7 +23,8 @@ A free practice app for primary school children, for any family to use. Every to
 **For parents, behind the PIN**
 
 - **Where help was needed:** topics and questions where the child asked for help, at the top of the page.
-- **Plan these lessons next:** weak topics, recent mistakes, and an idea to try at home for each.
+- **Plan these lessons next:** weak topics, recent mistakes, and an idea to try at home for each. **Put on your child's page** shows a suggested topic on the child's front page under "Chosen for you", until you take it off. You can see how many questions were done since.
+- **Try it yourself:** a parent can try the questions of a topic. Nothing answered there is counted or changes the child's levels.
 - **Answer sheets:** read and mark the child's written answers, and leave a note.
 - **Today and the last 7 days:** how many questions came up, how many were answered, how many were right first time, how often the time ran out or help was needed, and how many were answered in under 2 seconds, which can mean guessing. Each new question counts once. "Try this one again" is not counted.
 - **This week and every topic:** questions for each day, and whether each topic is going up or down.
