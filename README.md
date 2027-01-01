@@ -10,10 +10,11 @@ A free practice app for primary school children, for any family to use. Every to
 
 - **Eight subjects:** Maths, English, Hindi, Science (with the solar system), Social Studies, Computers, Arts and Sports, and General Knowledge.
 - **Learn:** 87 short, book-like chapters with pictures, and 19 stories, poems and other pieces to read in English and Hindi. Each has questions to answer in writing, by typing or by hand.
+- **Green when completed:** a chapter turns green and says Completed when it is read to the end and the quick check on every page has been answered right. A wrong try can be tried again. A chapter or story also turns green when a parent has marked every written answer right. It can be opened and done again as often as the child likes, and it stays green.
 - **Practice:** 85 topics, straight to questions, with ten levels in each. There are about 13,700 different questions. The level goes up or down with the child's answers.
 - **No needless repeats:** a question answered right does not come back while the topic still has others to answer. A question answered wrong comes back for another try. When every question in a topic has been answered right, the app says so, and then goes over older ones again. Sorting games may come a few times, because their cards change.
 - **Read it to me:** a recorded voice for every question and chapter, at four speeds (0.75, 1, 1.25 and 1.5).
-- **Timer:** about 15 seconds a question, never more than 30. It waits while the question is being read, and a parent can turn it off.
+- **Timer:** about 15 seconds a question, never more than 30. It waits while the question is being read aloud, and says so, and a parent can turn it off.
 - **Scratch pad** beside sums, with a pencil and an eraser.
 - **Help:** a short explanation, and a video link for a few topics. After help, that question can no longer be answered, so the score stays honest.
 - **Praise and effects** when an answer is right. Praise is in Hindi in Hindi topics, and in English everywhere else.
@@ -28,6 +29,8 @@ A free practice app for primary school children, for any family to use. Every to
 - **Settings:** name, birth month and year, timer, YouTube links, and erase all progress.
 - **Report:** copy it, or email it from your own mail app.
 - **Backup:** email the backup file to yourself, or save it, and restore it later on the same or another device.
+
+**Words for both countries.** An Indian word has the everyday word used in Scotland beside it, such as roti/bread, dal/lentils and brinjal/aubergine.
 
 **India and Scotland, in one app.** The topics cover what primary schools commonly teach in India (NCERT and ICSE, up to about age 11) and in Scotland (Curriculum for Excellence, First and Second Level). Children get both, plus extra topics such as general knowledge and stories.
 
