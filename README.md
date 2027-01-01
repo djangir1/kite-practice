@@ -10,6 +10,8 @@ A free practice app for primary school children, for any family to use. Every to
 
 - **Eight subjects:** Maths, English, Hindi, Science (with the solar system), Social Studies, Computers, Arts and Sports, and General Knowledge.
 - **A simple front page:** the subjects in three groups, and above them the topics a parent has chosen. Inside a subject, the topics and chapters are in small groups too.
+- **A profile for each child:** brothers and sisters can share one device. With two or more profiles, the app asks who is playing each time it opens, and again after five minutes away. With one, it opens straight away.
+- **Starts at zero:** a new profile has no answers and no counts, and every topic says "Not started". If a birth month and year are given, they only set how hard the first questions are.
 - **Learn:** 87 short, book-like chapters with pictures, and 19 stories, poems and other pieces to read in English and Hindi. Each has questions to answer in writing, by typing or by hand.
 - **Green when completed:** a chapter turns green and says Completed when it is read to the end and the quick check on every page has been answered right. A wrong try can be tried again. A chapter or story also turns green when a parent has marked every written answer right. It can be opened and done again as often as the child likes, and it stays green.
 - **Practice:** 85 topics, straight to questions, with ten levels in each. There are about 13,700 different questions. The level goes up or down with the child's answers.
@@ -28,6 +30,7 @@ A free practice app for primary school children, for any family to use. Every to
 - **Answer sheets:** read and mark the child's written answers, and leave a note.
 - **Today and the last 7 days:** how many questions came up, how many were answered, how many were right first time, how often the time ran out or help was needed, and how many were answered in under 2 seconds, which can mean guessing. Each new question counts once. "Try this one again" is not counted.
 - **This week and every topic:** questions for each day, and whether each topic is going up or down.
+- **Children:** add a child, switch between children, or remove a profile. Levels, chapters, answer sheets, mistakes, the timer and the name are separate for each child. The PIN, the YouTube setting and the backup date are shared.
 - **Settings:** name, birth month and year, timer, YouTube links, and erase all progress.
 - **Report:** copy it, or email it from your own mail app.
 - **Backup:** email the backup file to yourself, or save it, and restore it later on the same or another device.
@@ -116,7 +119,9 @@ For parents shows the date of the last backup, and the first screen shows a remi
 2. On an iPad, choose **Mail** to send it to yourself, or **Save to Files**.
 3. To restore, first save the file from the email to **Files**. Then press **Restore a backup** and choose the file.
 
-Restoring replaces the progress on that device. The backup holds the child's name, birth month and answers, and it is not locked, so send it only to yourself or someone you trust. The PIN is not in the backup.
+One backup holds every child on the device. Restoring it replaces the progress of all of them. A backup made with only one child replaces only the child shown in For parents, and leaves the others alone. The backup holds each child's name, birth month and answers, and it is not locked, so send it only to yourself or someone you trust. The PIN is not in the backup.
+
+All profiles on a device share its storage for the app, which is a few megabytes. Handwritten answers take the most room. If the app says the device is full, delete some old, checked answer sheets.
 
 Each device keeps its own progress. Nobody else who uses this address can see it.
 
@@ -138,11 +143,11 @@ All progress is kept. If the download fails, the version on the device stays as 
 | --- | --- |
 | Is there an account or sign-in? | No. |
 | Are there adverts, tracking, analytics or cookies? | No. |
-| What does the app keep? | Progress, mistakes, answer sheets, settings, and the parent PIN in scrambled form. A parent may also give a first name or nickname, and a birth month and year. Both are optional. |
+| What does the app keep? | Progress, mistakes, answer sheets, settings, and the parent PIN in scrambled form. A parent may also give a first name or nickname, and a birth month and year. Both are optional, except that a second child needs a name or nickname so the child can find the profile. |
 | Why the birth month and year? | Only to choose a starting level. The level then moves with the child's own answers. The app never asks for a full date of birth. |
 | Where is it kept? | Only in the app's storage on that device. The app has no server or database, and does not send this information to anyone. |
 | Does it use the camera, microphone, location or contacts? | No. |
-| How is it removed? | "Erase all progress" under For parents clears progress and answer sheets. The name, birth month and PIN can be cleared there too. Deleting the app from the Home Screen also removes what it stored. |
+| How is it removed? | "Erase all progress" under For parents clears the progress and answer sheets of the child shown. With more than one child, a whole profile can be removed. The name, birth month and PIN can be cleared there too. Deleting the app from the Home Screen also removes what it stored. |
 
 There are three times when the internet is used:
 
